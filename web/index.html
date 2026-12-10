@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NETWATCH // Night City</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="scene" data-testid="city-canvas"></canvas>
+<div id="nowebgl" class="hidden" data-testid="nowebgl-message"><h1>NO WEBGL2 // SIGNAL LOST</h1><p>Your browser or GPU does not expose WebGL2. Enable hardware acceleration (chrome://settings/system, about:config webgl.force-enabled) or try Firefox/Chromium with a working Mesa driver.</p></div>
+<div id="hud">
+  <header class="panel clip" id="brand" data-testid="hud-status">
+    <div class="logo">NETWATCH<span>//</span>NIGHT CITY</div>
+    <div class="kanji">荒坂 ARASAKA NETSEC</div>
+    <div id="status" class="mono">BOOTING…</div>
+  </header>
+  <aside id="right">
+    <section class="panel clip"><h3>TOP TALKERS</h3><ol id="talkers" data-testid="top-talkers"></ol></section>
+    <section class="panel clip"><h3>PROTOCOLS</h3><div id="protos" data-testid="protocol-dist"></div></section>
+    <section class="panel clip"><h3>BANDWIDTH <span id="bwnow" class="mono"></span></h3><canvas id="spark" width="300" height="70" data-testid="bandwidth-sparkline"></canvas></section>
+  </aside>
+  <section class="panel clip" id="legend" data-testid="legend"><h3>LEGEND</h3><div id="legendItems"></div>
+    <div class="keys mono">[P] packets [B] braindance [WASD] fly [H] hud [M] audio [Q] quality [Esc] close</div></section>
+  <nav id="toolbar">
+    <button id="btnPackets" data-testid="toggle-packets-btn">PACKETS [P]</button>
+    <button id="btnBraindance" data-testid="toggle-braindance-btn" class="on">BRAINDANCE [B]</button>
+    <button id="btnAudio" data-testid="toggle-audio-btn">AUDIO OFF [M]</button>
+    <button id="btnQuality" data-testid="quality-btn">QUALITY AUTO</button>
+  </nav>
+  <section class="panel clip hidden" id="detail" data-testid="host-detail-panel">
+    <button class="close" id="detailClose" data-testid="host-detail-close">×</button>
+    <h2 id="dTitle"></h2><div id="dType" class="mono tag"></div>
+    <dl id="dList" class="mono"></dl>
+  </section>
+  <div id="toasts" data-testid="toasts"></div>
+  <div id="alert" class="hidden" data-testid="alert-banner"><div class="big">CYBERPSYCHO ALERT</div><div id="alertMsg" class="mono"></div></div>
+</div>
+<section id="packets" class="hidden" data-testid="packet-overlay">
+  <div class="pbar">
+    <span class="ptitle">PACKET LIST</span>
+    <input id="filter" placeholder="display filter: ip.addr==192.168.1.10 && tcp.port==443 | dns | !arp | free text" spellcheck="false" data-testid="packet-filter-input">
+    <button id="btnPause" data-testid="packet-pause-btn">PAUSE</button>
+    <a id="btnPcap" href="api/pcap" download data-testid="export-pcap-btn">EXPORT PCAP</a>
+    <span id="pcount" class="mono" data-testid="packet-count"></span>
+    <button id="pClose" data-testid="packet-overlay-close">×</button>
+  </div>
+  <div class="phead mono"><span>No.</span><span>Time</span><span>Source</span><span>Destination</span><span>Protocol</span><span>Length</span><span>Info</span></div>
+  <div id="prows" class="mono" data-testid="packet-list"></div>
+  <div id="pdetail"><div id="ptree" class="mono" data-testid="packet-layer-tree"></div><pre id="phex" data-testid="packet-hex-dump"></pre></div>
+</section>
+<script type="module" src="app.js"></script>
+</body>
+</html>
